@@ -24,10 +24,9 @@ BINS = \
 	cuda \
 	cuda_opencv \
 	cuda_shared_mem \
-	cuda_shared_streams \
-	cuda_shared_streams_combined
+	cuda_shared_streams
 
-.PHONY: all rgb run_add_noise run_seq run_seq_opencv run_cuda run_cuda_opencv run_cuda_shared_mem run_cuda_shared_streams run_cuda_shared_streams_combined clean
+.PHONY: all rgb run_add_noise run_seq run_seq_opencv run_cuda run_cuda_opencv run_cuda_shared_mem run_cuda_shared_streams clean
 
 all: rgb
 
@@ -54,9 +53,6 @@ cuda_shared_mem: cuda_shared_mem.cpp
 cuda_shared_streams: cuda_shared_streams.cpp
 	$(NVCC) $(NVCCFLAGS) -Xcompiler -fopenmp $< -o $@ $(OPENCV_CFLAGS) $(OPENCV_LIBS)
 
-cuda_shared_streams_combined: cuda_shared_streams_combined.cpp
-	$(NVCC) $(NVCCFLAGS) -Xcompiler -fopenmp $< -o $@ $(OPENCV_CFLAGS) $(OPENCV_LIBS)
-
 run_add_noise: add_noise
 	LD_LIBRARY_PATH=$(RUNTIME_LD_PATH):$$LD_LIBRARY_PATH ./add_noise $(ARGS)
 
@@ -77,9 +73,6 @@ run_cuda_shared_mem: cuda_shared_mem
 
 run_cuda_shared_streams: cuda_shared_streams
 	LD_LIBRARY_PATH=$(RUNTIME_LD_PATH):$$LD_LIBRARY_PATH ./cuda_shared_streams $(ARGS)
-
-run_cuda_shared_streams_combined: cuda_shared_streams_combined
-	LD_LIBRARY_PATH=$(RUNTIME_LD_PATH):$$LD_LIBRARY_PATH ./cuda_shared_streams_combined $(ARGS)
 
 clean:
 	rm -f $(BINS) *~ *.x
